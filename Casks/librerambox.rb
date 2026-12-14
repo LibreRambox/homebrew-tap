@@ -19,13 +19,13 @@ cask "librerambox" do
 
   # The app is not notarized: strip the quarantine flag and ad-hoc sign it so
   # Gatekeeper does not block the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/LibreRambox.app"],
-                   must_succeed: false
-    system_command "/usr/bin/codesign",
-                   args: ["--force", "--deep", "--sign", "-", "#{appdir}/LibreRambox.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/LibreRambox.app"],
+        must_succeed: false
+    run "/usr/bin/codesign",
+        args: ["--force", "--deep", "--sign", "-", "{{appdir}}/LibreRambox.app"],
+        must_succeed: false
   end
 
   zap trash: [
