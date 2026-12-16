@@ -1,6 +1,6 @@
 cask "librerambox" do
-  version "0.13.0"
-  sha256 "b46372857a65f2e01f8a9d4fe1fd10e17689e4a09a05011c05077d2673a1a7fc"
+  version "0.14.0"
+  sha256 "18282b9c4ac8acec3e195c4fe15d20e7ed76951c49108faaf73af347d5a12dc1"
 
   url "https://github.com/LibreRambox/LibreRambox/releases/download/v#{version}/LibreRambox-#{version}-mac-arm64.dmg"
   name "LibreRambox"
